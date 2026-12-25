@@ -5,7 +5,7 @@
 var STR = {
   ja: {
     title: 'ミサの侍者の動き',
-    edit: '編集', done: '編集を終える', settings: '設定', setServers: '侍者の人数', setLang: '言語 / Language', setEdit: '流れの編集', setThurible: '香炉(献香)', on: 'あり', off: 'なし', close: '閉じる', pathsOn: '動線:表示', pathsOff: '動線:非表示',
+    edit: '編集', done: '編集を終える', settings: '設定', setServers: '侍者の人数', setLang: '言語 / Language', setEdit: '流れの編集', setThurible: '香炉(献香)', on: 'あり', off: 'なし', close: '閉じる', updated: '更新日時', pathsOn: '動線:表示', pathsOff: '動線:非表示',
     step: 'ステップ', sub: 'サブステップ', bgTag: '並行', all: '全ステップ', comingSoon: '準備中', laity: '信徒(朗読者・奉納者)',
     disclaimer: 'これは標準的な流れの一例です。実際の動きやベルの回数などは、教会の習慣と司祭の指示に従ってください。',
     bow: '礼', kneel: '跪く', sit: '着席', bell: 'ベル',
@@ -25,7 +25,7 @@ var STR = {
   },
   en: {
     title: 'Altar Server Movements at Mass',
-    edit: 'Edit', done: 'Done editing', settings: 'Settings', setServers: 'Number of servers', setLang: 'Language / 言語', setEdit: 'Flow editor', setThurible: 'Thurible', on: 'On', off: 'Off', close: 'Close', pathsOn: 'Paths: on', pathsOff: 'Paths: off',
+    edit: 'Edit', done: 'Done editing', settings: 'Settings', setServers: 'Number of servers', setLang: 'Language / 言語', setEdit: 'Flow editor', setThurible: 'Thurible', on: 'On', off: 'Off', close: 'Close', updated: 'Updated', pathsOn: 'Paths: on', pathsOff: 'Paths: off',
     step: 'Step', sub: 'Sub-step', bgTag: 'in background', all: 'All steps', comingSoon: 'Coming soon', laity: 'Laity (readers, gift bearers)',
     disclaimer: 'This is one standard flow. Follow your parish\'s customs and the priest\'s instructions for actual movements, the number of bell rings, and so on.',
     bow: 'Bow', kneel: 'Kneel', sit: 'Sit', bell: 'Bell',
@@ -613,6 +613,8 @@ function renderStatic() {
   $('setServersLbl').textContent = s.setServers;
   $('setLangLbl').textContent = s.setLang;
   $('setEditLbl').textContent = s.setEdit;
+  // the server's "last modified" time of this page, i.e. when it was last published
+  $('updated').textContent = s.updated + ': ' + new Date(document.lastModified).toLocaleString(state.lang === 'ja' ? 'ja-JP' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
   $('setThuribleLbl').textContent = s.setThurible;
   [].forEach.call($('thuribleSeg').children, function (b) { var on = b.dataset.th === '1'; b.textContent = on ? s.on : s.off; b.classList.toggle('on', on === state.thurible); });
   $('standEl').style.display = state.thurible ? '' : 'none';
